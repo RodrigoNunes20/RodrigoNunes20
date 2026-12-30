@@ -1,0 +1,23 @@
+name: Turno tests
+on:
+  push:
+    paths: ["operacoes/**", ".github/workflows/turno.yml"]
+  pull_request:
+    paths: ["operacoes/**", ".github/workflows/turno.yml"]
+permissions:
+  contents: read
+jobs:
+  service-desk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: python -m unittest central.test_server test_metricas -v
+        working-directory: operacoes
+      - run: node --check central/app.js && node test.cjs > /tmp/turno.json && python indicadores.py /tmp/turno.json
+        working-directory: operacoes

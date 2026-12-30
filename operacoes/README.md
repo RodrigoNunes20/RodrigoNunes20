@@ -1,5 +1,7 @@
 # Turno | Operações de TI
 
+**Nova versão:** [Turno Central — API REST + SQLite](central/README.md). Inclui banco persistente, fluxo de atribuição e resolução, movimentação de equipamentos, exportação CSV e testes de integração HTTP. Abaixo está a documentação da demonstração original em HTML autônomo.
+
 Qual chamado atender primeiro quando o Wi-Fi da recepção cai e um computador de vendas apresenta falha no ERP? Esta simulação reúne a fila de suporte, o inventário e a análise de prazo. Os três incidentes iniciais são fictícios.
 
 **[Baixar a interface em HTML](https://github.com/RodrigoNunes20/RodrigoNunes20/raw/refs/heads/main/operacoes/index.html)** · [Análise SQL](indicadores.py) · [Diagnóstico local](diagnostico.py)

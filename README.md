@@ -9,7 +9,7 @@ Curso o último semestre de Ciência da Computação na UniRitter e busco minha 
 
 Um ponto de acesso está fora do ar há três horas. Como priorizar o atendimento e registrar a solução sem perder o histórico do atraso?
 
-A simulação conecta chamados a equipamentos e exporta o histórico para análise em Python e SQLite. Inclui roteiros de diagnóstico para Windows e Linux e testes automatizados.
+A central conecta chamados a equipamentos, controla atribuições e SLA, mantém histórico em SQLite e exporta CSV para Excel. A versão com API REST em Python inclui interface web, testes de integração HTTP e transações de escrita. [Guia da Central](https://github.com/RodrigoNunes20/RodrigoNunes20/tree/main/operacoes/central). A demonstração em HTML autônomo e os roteiros de diagnóstico para Windows e Linux também estão disponíveis.
 
 [Interface](https://github.com/RodrigoNunes20/RodrigoNunes20/blob/main/operacoes/index.html) · [Consulta de SLA](https://github.com/RodrigoNunes20/RodrigoNunes20/blob/main/operacoes/indicadores.py) · [Diagnóstico de disco](https://github.com/RodrigoNunes20/RodrigoNunes20/blob/main/operacoes/diagnostico.py)
 
