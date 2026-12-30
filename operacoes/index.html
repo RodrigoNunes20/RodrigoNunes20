@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Turno | Central de TI</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f2f6f9;color:#142d44;font:16px/1.5 system-ui;max-width:1120px;padding:4vw}
+header,nav,form,section,article{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+header,article{justify-content:space-between}header{border-bottom:1px solid #c9d5de;padding-bottom:18px}
+strong{font-size:24px}small{color:#476078;display:block}button,input,select,a{padding:11px;border-radius:8px;border:1px solid #ccd9df;background:white;color:inherit;font:inherit;max-width:100%}
+button,a{cursor:pointer;font-weight:600}button:hover,button.active,form button{background:#075d59;color:white}
+section>div,article,form{padding:18px;background:white;border-radius:12px;margin-bottom:12px;border:1px solid #dee7ee}
+section>div{flex:1;min-width:130px}input{flex:1;min-width:130px}nav{margin:24px 0}
+article div{flex:1;min-width:180px;overflow-wrap:anywhere}summary{cursor:pointer;color:#075d59}
+[hidden]{display:none}em{color:#af3919;font-style:normal}h1{letter-spacing:-1px}
+</style>
+<header><strong>◈ Turno &nbsp; / &nbsp; TI</strong><small>Laboratório local · Dados fictícios</small><a id="download" download="turno.json">Exportar JSON</a></header>
+<nav><button class="active" id="tickets">Chamados</button><button id="assets">Inventário</button></nav>
+<section id="stats"></section>
+<div id="queue">
+<h1>Fila de atendimento</h1>
+<form id="create">
+<input required maxlength="100" name="title" placeholder="Descreva o incidente" aria-label="Incidente">
+<select name="asset" aria-label="Patrimônio"></select>
+<select name="priority" aria-label="Prioridade"><option>P1</option><option selected>P2</option><option>P3</option></select>
+<button>Abrir chamado</button></form>
+<select id="filter" aria-label="Filtrar"><option>Todos</option><option>Pendentes</option><option>Vencidos</option><option>Resolvidos</option></select>
+<p><small>Prazos corridos até a resolução · P1 2h · P2 8h · P3 24h</small></p>
+</div>
+<div id="inventory" hidden>
+<h1>Equipamentos</h1>
+<form id="register"><input required name="code" placeholder="Patrimônio (ex. NB-12)" pattern="[A-Za-z0-9-]{2,20}" aria-label="Novo patrimônio"><input required maxlength="60" name="team" placeholder="Setor" aria-label="Setor"><button>Cadastrar</button></form>
+</div>
+<p role="status" id="notice"></p><main></main>
+<script>
+const $ = s => document.querySelector(s)
+const hour = 3600000
+const start = Date.now()
+const seed = {
+  assets: {'NB-01':'Financeiro','AP-02':'Recepção','PC-03':'Vendas'},
+  tickets: [
+    ['Wi-Fi indisponível no térreo','AP-02','P1',3],
+    ['ERP fecha ao emitir pedido','PC-03','P2',4],
+    ['Sem áudio em reuniões','NB-01','P3',1]
+  ].map(([title,asset,priority,age],i)=>({
+    id:i+1,title,asset,priority,opened:start-age*hour,events:[]
+  }))
+}
+const db = JSON.parse(localStorage.getItem('turno-v1') || 'null') || seed
+const due = t => t.opened + hour*({P1:2,P2:8,P3:24}[t.priority])
+const late = t => !t.closed && Date.now()>due(t)
+const fmt = time => new Date(time).toLocaleString('pt-BR')
+const esc = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+let inventory = false
+function save(message){
+  localStorage.setItem('turno-v1',JSON.stringify(db))
+  $('#notice').textContent=message
+  render()
+}
+function render(){
+  const list=db.tickets
+  const keys=Object.keys(db.assets)
+  const pending=list.filter(t=>!t.closed)
+  $('#stats').innerHTML=[['Pendentes',pending.length],['Vencidos',list.filter(late).length],
+    ['Resolvidos',list.length-pending.length],['Equipamentos',keys.length]]
+    .map(([name,n])=>'<div><small>'+name+'</small><strong>'+n+'</strong></div>').join('')
+  $('#download').href='data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(db,null,2))
+  const select=$('[name=asset]')
+  const previous=select.value
+  select.replaceChildren(...keys.map(k=>new Option(k,k)))
+  if(keys.includes(previous)) select.value=previous
+  $('#queue').hidden=inventory
+  $('#inventory').hidden=!inventory
+  $('#assets').classList.toggle('active',inventory)
+  $('#tickets').classList.toggle('active',!inventory)
+  if(inventory){
+    $('main').innerHTML=keys.map(k=>'<article><b>'+esc(k)+'</b><div>'+esc(db.assets[k])+'</div>'+
+      pending.filter(t=>t.asset===k).length+' pendente(s)<button data-move="'+k+'">Transferir</button></article>').join('')
+    return
+  }
+  const filtered=[list,pending,list.filter(late),list.filter(t=>t.closed)][$('#filter').selectedIndex]
+  $('main').innerHTML=[...filtered].sort((a,b)=>Number(!!a.closed)-Number(!!b.closed)||due(a)-due(b)).map(t=>{
+    const state=t.closed?(t.closed<=due(t)?'Resolvido no prazo':'Resolvido em atraso'):
+      (late(t)?'<em>Vencido</em>':t.events.length?'Em atendimento':'Aberto')
+    return '<article><b>#'+t.id+' · '+t.priority+'</b><div><b>'+esc(t.title)+'</b><small>'+t.asset+' · Prazo '+fmt(due(t))+
+      '</small><details><summary>Histórico</summary>Aberto em '+fmt(t.opened)+
+      t.events.map(e=>'<p>'+fmt(e.time)+' · '+esc(e.note)+'</p>').join('')+'</details></div>'+state+
+      (t.closed?'':'<button data-id="'+t.id+'">'+(t.events.length?'Resolver':'Assumir')+'</button>')+'</article>'
+  }).join('') || 'Nenhum chamado neste filtro.'
+}
+$('#assets').onclick=()=>{inventory=true;render()}
+$('#tickets').onclick=()=>{inventory=false;render()}
+$('#filter').onchange=render
+$('#create').onsubmit=e=>{
+  e.preventDefault()
+  const data=Object.fromEntries(new FormData(e.target))
+  if(!data.title.trim()) return alert('Informe o incidente.')
+  db.tickets.push({...data,id:db.tickets.length+1,opened:Date.now(),events:[]})
+  e.target.reset()
+  $('#filter').selectedIndex=0
+  save('Chamado registrado.')
+}
+$('#register').onsubmit=e=>{
+  e.preventDefault()
+  const data=new FormData(e.target)
+  const k=data.get('code').toUpperCase(),team=data.get('team').trim()
+  if(!team || Object.hasOwn(db.assets,k)) return alert('Verifique o setor e o patrimônio duplicado.')
+  db.assets[k]=team
+  e.target.reset()
+  save('Equipamento cadastrado.')
+}
+$('main').onclick=e=>{
+  const {move,id}=e.target.dataset
+  if(move){
+    const team=prompt('Novo setor')?.trim()
+    if(!team) return
+    db.moves??=[]
+    db.moves.push({asset:move,from:db.assets[move],to:team,time:Date.now()})
+    db.assets[move]=team
+    save('Transferência registrada no JSON.')
+  }
+  if(!id) return
+  const t=db.tickets.find(t=>t.id===Number(id))
+  if(t.closed) return
+  const time=Date.now()
+  let note='Atendimento iniciado'
+  if(t.events.length){
+    note=prompt('Descreva a solução validada')?.trim()
+    if(!note) return
+    t.closed=Date.now()
+  }
+  t.events.push({time:t.closed||time,note})
+  save('Histórico atualizado.')
+}
+save('Dados salvos apenas neste navegador. Use uma aba por vez.')
+setInterval(()=>{
+  const expanded=[...document.querySelectorAll('details')].map(d=>d.open)
+  render()
+  document.querySelectorAll('details').forEach((d,i)=>d.open=!!expanded[i])
+},60000)
+</script></html>
