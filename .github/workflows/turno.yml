@@ -22,7 +22,7 @@ jobs:
       - run: node --check central/app.js && node test.cjs > /tmp/turno.json && python indicadores.py /tmp/turno.json
         working-directory: operacoes
   browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
