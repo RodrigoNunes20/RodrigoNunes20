@@ -86,6 +86,8 @@ Os testes executam requisições HTTP reais em localhost com banco temporário. 
 
 ## Limitações
 
-Este é um laboratório local, não uma aplicação de produção. A identificação do técnico é informada por texto e não constitui autenticação. O servidor escuta em 127.0.0.1. Não exponha a porta à internet. Uma implantação corporativa exigiria autenticação, autorização por papel, proteção de dados, backups, servidor de produção, observabilidade e testes de navegador. O prazo usa horas corridas, sem calendário comercial. O CSV não inclui o texto integral do histórico, que permanece disponível na interface e API. Os testes HTTP passaram; a interface ainda requer validação gráfica em navegador.
+Este é um laboratório local, não uma aplicação de produção. A identificação do técnico é informada por texto e não constitui autenticação. O servidor escuta em 127.0.0.1. Não exponha a porta à internet. Uma implantação corporativa exigiria autenticação, autorização por papel, proteção de dados, backups, servidor de produção, observabilidade e testes de navegador. O prazo usa horas corridas, sem calendário comercial. O CSV não inclui o texto integral do histórico, que permanece disponível na interface e API. Os testes HTTP passaram localmente. O workflow inclui um teste em Chromium de cadastro, encerramento, transferência e layout responsivo; confira o status em Actions antes de considerar a interface validada.
 
 A versão anterior em HTML autônomo segue disponível em [index.html](../index.html) para demonstração sem servidor. Não compartilha o banco da Central.
+
+Para executar o teste de navegador localmente, instale o Playwright em ambiente virtual e o Chromium com `python -m playwright install chromium`, então execute `python -m unittest central.test_browser -v` na pasta operacoes.

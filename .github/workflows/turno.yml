@@ -1,9 +1,9 @@
 name: Turno tests
 on:
   push:
-    paths: ["operacoes/**", ".github/workflows/turno.yml"]
+    paths: ["operacoes/**", "infra-lab/**", ".github/workflows/turno.yml"]
   pull_request:
-    paths: ["operacoes/**", ".github/workflows/turno.yml"]
+    paths: ["operacoes/**", "infra-lab/**", ".github/workflows/turno.yml"]
 permissions:
   contents: read
 jobs:
@@ -21,3 +21,26 @@ jobs:
         working-directory: operacoes
       - run: node --check central/app.js && node test.cjs > /tmp/turno.json && python indicadores.py /tmp/turno.json
         working-directory: operacoes
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install "playwright==1.51.0"
+      - run: python -m playwright install --with-deps chromium
+      - run: python -m unittest central.test_browser -v
+        working-directory: operacoes
+  checkup:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m unittest -v
+        working-directory: infra-lab

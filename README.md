@@ -13,6 +13,10 @@ A central conecta chamados a equipamentos, controla atribuições e SLA, mantém
 
 [Interface](https://github.com/RodrigoNunes20/RodrigoNunes20/blob/main/operacoes/index.html) · [Consulta de SLA](https://github.com/RodrigoNunes20/RodrigoNunes20/blob/main/operacoes/indicadores.py) · [Diagnóstico de disco](https://github.com/RodrigoNunes20/RodrigoNunes20/blob/main/operacoes/diagnostico.py)
 
+## [Checkup N1 — diagnóstico de infraestrutura](https://github.com/RodrigoNunes20/RodrigoNunes20/tree/main/infra-lab)
+
+Ferramenta de linha de comando para verificar disco, DNS e uma porta TCP de um destino autorizado. Gera evidências em JSON ou Markdown com sugestões de investigação, sem alterar configurações da máquina. Inclui testes automatizados e integração com a Central Turno.
+
 ## Outros projetos pessoais
 
 | Projeto | Aplicação |

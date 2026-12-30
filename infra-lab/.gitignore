@@ -1,0 +1,4 @@
+__pycache__/
+*.py[cod]
+evidencias.json
+chamado-*.md
