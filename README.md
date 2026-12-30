@@ -1,38 +1,23 @@
 # Rodrigo Nunes
 
-**Estudante de Ciência da Computação | Suporte de TI • Automação • Desenvolvimento**
+**Suporte técnico · Operações de TI · Automação**  
+Porto Alegre, RS · [LinkedIn](https://www.linkedin.com/in/rodrigo-nunes-311252236/) · [E-mail](mailto:rodrigo301103@gmail.com)
 
-📍 Porto Alegre, RS · 🌐 Aberto a oportunidades de estágio e posições de entrada em TI
+Curso o último semestre de Ciência da Computação na UniRitter e busco minha primeira oportunidade em TI. Tenho o [Google IT Support Professional Certificate](https://www.coursera.org/account/accomplishments/verify/JB6W0PM05VXK) e inglês avançado.
 
-Estou em busca da primeira oportunidade profissional em tecnologia, incluindo **suporte técnico (N1), help desk, service desk, operações de TI, assistente de TI, automação e desenvolvimento júnior**. Tenho formação complementar em suporte de TI e desenvolvo projetos práticos para aplicar programação, investigação de problemas e organização de processos.
+## [Turno — laboratório de suporte N1](https://github.com/RodrigoNunes20/RodrigoNunes20/tree/main/operacoes)
 
-**Contato:** [LinkedIn](https://www.linkedin.com/in/rodrigo-nunes-311252236/) · [E-mail](mailto:rodrigo301103@gmail.com)
+Um ponto de acesso está fora do ar há três horas. Como priorizar o atendimento e registrar a solução sem perder o histórico do atraso?
 
-## Projetos em destaque
+A simulação conecta chamados a equipamentos e exporta o histórico para análise em Python e SQLite. Inclui roteiros de diagnóstico para Windows e Linux e testes automatizados.
 
-| Projeto | Problema abordado | Tecnologias |
-|---|---|---|
-| [Inbox Triage AI](https://github.com/RodrigoNunes20/inbox-triage-ai) | Triagem de mensagens, categorização, priorização e sugestões de resposta; motor offline por regras e integração opcional com API externa | Python, CSV, Excel, testes |
-| [Excel Report Automator](https://github.com/RodrigoNunes20/excel-report-automator) | Limpeza de planilhas comerciais, consolidação, detecção de inconsistências e geração de relatórios | Python, pandas, openpyxl |
-| [Web Data Collector](https://github.com/RodrigoNunes20/web-data-collector) | Coleta controlada de dados de páginas e APIs, com exportação estruturada | Python, Requests, BeautifulSoup |
-| [Admin Dashboard](https://github.com/RodrigoNunes20/admin-dashboard-react) | Interface administrativa com gerenciamento de registros, visualizações e persistência local | React, JavaScript, Tailwind CSS |
-| [E-commerce Lite](https://github.com/RodrigoNunes20/ecommerce-lite-react) | Protótipo de interface para navegação e operações de loja virtual | React, JavaScript, Tailwind CSS |
+[Interface](https://github.com/RodrigoNunes20/RodrigoNunes20/blob/main/operacoes/index.html) · [Consulta de SLA](https://github.com/RodrigoNunes20/RodrigoNunes20/blob/main/operacoes/indicadores.py) · [Diagnóstico de disco](https://github.com/RodrigoNunes20/RodrigoNunes20/blob/main/operacoes/diagnostico.py)
 
-> **Nota sobre os projetos:** trabalhos de estudo e portfólio, não sistemas implantados em empresas. As integrações externas e simulações são identificadas na documentação de cada repositório.
+## Outros projetos pessoais
 
-## Conhecimentos e ferramentas
-
-- **Suporte de TI:** Windows e Linux, instalação e configuração de software, diagnóstico inicial de problemas, fundamentos de redes e atendimento ao usuário.
-- **Programação e automação:** Python, JavaScript, HTML, CSS, APIs REST, manipulação de CSV/Excel e Git.
-- **Desenvolvimento web:** React e interfaces responsivas.
-- **Formação complementar:** Google IT Support Professional Certificate; cursos de desenvolvimento web e Python.
-
-## Como avaliar meu trabalho
-
-Cada projeto em destaque possui instruções de execução no próprio repositório. Para tarefas de automação, comece pelos exemplos de entrada e pelos testes. Para as aplicações web, consulte os comandos de desenvolvimento e os links de demonstração presentes em cada README.
-
-**O que busco agora:** uma oportunidade de entrada em TI para contribuir com suporte aos usuários, rotinas técnicas, melhoria de processos e desenvolvimento contínuo.
-
----
-
-**English:** Computer Science student in Porto Alegre, Brazil, seeking an entry-level opportunity in IT support, service desk, IT operations, automation, or software development. Explore the repositories above for practical projects and documentation.
+| Projeto | Aplicação |
+|---|---|
+| [Excel Report Automator](https://github.com/RodrigoNunes20/excel-report-automator) | Consolida planilhas de vendas e registra linhas rejeitadas e duplicadas com Python e pandas. |
+| [Inbox Triage AI](https://github.com/RodrigoNunes20/inbox-triage-ai) | Prioriza mensagens em português e inglês por regras locais e sugere respostas para revisão. |
+| [Web Data Collector](https://github.com/RodrigoNunes20/web-data-collector) | Percorre páginas HTML e APIs REST e gera arquivos Excel, CSV e JSON. |
+| [Admin Dashboard](https://github.com/RodrigoNunes20/admin-dashboard-react) | Gerencia cadastros e exibe gráficos em React com persistência local. |
