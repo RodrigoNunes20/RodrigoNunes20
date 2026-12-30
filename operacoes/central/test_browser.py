@@ -59,9 +59,9 @@ class BrowserTest(unittest.TestCase):
                             expect(page.locator("#movements")).to_contain_text("NB-05 · RH → Compras")
                             self.assertEqual(store.movements()[0]["next"], "Compras")
                             page.set_viewport_size({"width":390,"height":844})
-                            self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+                            self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"), page.evaluate("Array.from(document.querySelectorAll('*')).filter(e=>e.getBoundingClientRect().right>innerWidth && e.offsetWidth).slice(0,15).map(e=>[e.tagName,e.id,e.className,e.getBoundingClientRect().right])"))
                             page.get_by_role("button",name="Chamados",exact=True).click()
-                            self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+                            self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"), page.evaluate("Array.from(document.querySelectorAll('*')).filter(e=>e.getBoundingClientRect().right>innerWidth && e.offsetWidth).slice(0,15).map(e=>[e.tagName,e.id,e.className,e.getBoundingClientRect().right])"))
                             self.assertEqual(errors,[])
                         finally:
                             browser.close()
