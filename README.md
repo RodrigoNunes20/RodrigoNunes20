@@ -1,57 +1,38 @@
-<h1 align="center">👋 Olá, eu sou o Rodrigo Nunes</h1>
+# Rodrigo Nunes
 
-<p align="center">
-  💻 Estudante de <b>Ciência da Computação</b> apaixonado por desenvolvimento web.<br/>
-  🚀 Buscando oportunidade de <b>estágio em TI</b> com foco em <b>Frontend / Full Stack</b>.
-</p>
+**Estudante de Ciência da Computação | Suporte de TI • Automação • Desenvolvimento**
 
----
+📍 Porto Alegre, RS · 🌐 Aberto a oportunidades de estágio e posições de entrada em TI
 
-## 🛠️ Tecnologias
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=html,css,javascript,react,vite,tailwind,git,github" />
-</p>
+Estou em busca da primeira oportunidade profissional em tecnologia, incluindo **suporte técnico (N1), help desk, service desk, operações de TI, assistente de TI, automação e desenvolvimento júnior**. Tenho formação complementar em suporte de TI e desenvolvo projetos práticos para aplicar programação, investigação de problemas e organização de processos.
 
----
+**Contato:** [LinkedIn](https://www.linkedin.com/in/rodrigo-nunes-311252236/) · [E-mail](mailto:rodrigo301103@gmail.com)
 
-## 🌐 Onde me encontrar
-<p align="center">
-  <a href="https://github.com/RodrigoNunes20" target="_blank"><img src="https://img.shields.io/badge/GitHub-000?style=for-the-badge&logo=github&logoColor=white"/></a>
-  <a href="https://linkedin.com/in/rodrigo-nunes-311252236" target="_blank"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white"/></a>
-  <a href="mailto:rodrigo301103@gmail.com"><img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white"/></a>
-</p>
+## Projetos em destaque
 
----
+| Projeto | Problema abordado | Tecnologias |
+|---|---|---|
+| [Inbox Triage AI](https://github.com/RodrigoNunes20/inbox-triage-ai) | Triagem de mensagens, categorização, priorização e sugestões de resposta; motor offline por regras e integração opcional com API externa | Python, CSV, Excel, testes |
+| [Excel Report Automator](https://github.com/RodrigoNunes20/excel-report-automator) | Limpeza de planilhas comerciais, consolidação, detecção de inconsistências e geração de relatórios | Python, pandas, openpyxl |
+| [Web Data Collector](https://github.com/RodrigoNunes20/web-data-collector) | Coleta controlada de dados de páginas e APIs, com exportação estruturada | Python, Requests, BeautifulSoup |
+| [Admin Dashboard](https://github.com/RodrigoNunes20/admin-dashboard-react) | Interface administrativa com gerenciamento de registros, visualizações e persistência local | React, JavaScript, Tailwind CSS |
+| [E-commerce Lite](https://github.com/RodrigoNunes20/ecommerce-lite-react) | Protótipo de interface para navegação e operações de loja virtual | React, JavaScript, Tailwind CSS |
 
-## 🚀 Projetos em Destaque
+> **Nota sobre os projetos:** trabalhos de estudo e portfólio, não sistemas implantados em empresas. As integrações externas e simulações são identificadas na documentação de cada repositório.
 
-| Projeto | Tecnologias | Deploy |
-|---------|-------------|--------|
-| 🖥️ **Admin Dashboard** | React, Tailwind, Zustand, Recharts | [🔗 Ver](https://admin-dashboard-rn.vercel.app) |
-| 🎬 **Movies Gallery** | React, Tailwind | [🔗 Ver](https://movies-gallery-rn.vercel.app) |
-| 🛒 **E-commerce Lite** | React, Tailwind, Zustand | [🔗 Ver](https://ecommerce-lite-react.vercel.app) |
-| 📋 **Kanban Board** | React, Tailwind, Drag & Drop | [🔗 Ver](https://kanban-board-react.vercel.app) |
-| 🌐 **Portfolio Pessoal** | HTML, CSS, JS | [🔗 Ver](https://rodrigonunes20.github.io/portfolio-pessoal) |
-| 📄 **Landing Page Responsiva** | HTML, CSS | [🔗 Ver](https://rodrigonunes20.github.io/landing-page-responsiva) |
-| ✅ **To-do List (CRUD)** | HTML, CSS, JS | [🔗 Ver](https://rodrigonunes20.github.io/todo-list-crud) |
-| 💱 **Conversor de Moedas (API)** | HTML, JS | [🔗 Ver](https://rodrigonunes20.github.io/conversor-moedas-api) |
-| 🎥 **Busca de Filmes (API)** | HTML, JS | [🔗 Ver](https://rodrigonunes20.github.io/busca-filmes-api) |
-| 🎮 **Jogo Pedra-Papel-Tesoura** | HTML, JS | [🔗 Ver](https://rodrigonunes20.github.io/jogo-pedra-papel-tesoura) |
+## Conhecimentos e ferramentas
+
+- **Suporte de TI:** Windows e Linux, instalação e configuração de software, diagnóstico inicial de problemas, fundamentos de redes e atendimento ao usuário.
+- **Programação e automação:** Python, JavaScript, HTML, CSS, APIs REST, manipulação de CSV/Excel e Git.
+- **Desenvolvimento web:** React e interfaces responsivas.
+- **Formação complementar:** Google IT Support Professional Certificate; cursos de desenvolvimento web e Python.
+
+## Como avaliar meu trabalho
+
+Cada projeto em destaque possui instruções de execução no próprio repositório. Para tarefas de automação, comece pelos exemplos de entrada e pelos testes. Para as aplicações web, consulte os comandos de desenvolvimento e os links de demonstração presentes em cada README.
+
+**O que busco agora:** uma oportunidade de entrada em TI para contribuir com suporte aos usuários, rotinas técnicas, melhoria de processos e desenvolvimento contínuo.
 
 ---
 
-## 📌 Sobre mim
-- 📚 Atualmente cursando **Ciência da Computação** na UniRitter  
-- 🌱 Sempre aprendendo novas tecnologias para desenvolvimento web  
-- 🎯 Objetivo: atuar como **desenvolvedor frontend/full stack**  
-
----
-
-<h3 align="center">🌎 English version</h3>
-
-<p align="center">
-  💻 Computer Science student passionate about web development.<br/>
-  🚀 Looking for an <b>Internship in Software Development</b> (Frontend / Full Stack).
-</p>
-
----
+**English:** Computer Science student in Porto Alegre, Brazil, seeking an entry-level opportunity in IT support, service desk, IT operations, automation, or software development. Explore the repositories above for practical projects and documentation.
